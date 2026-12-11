@@ -1,80 +1,358 @@
-<!doctype html>
-<html lang="mn">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#090b10">
-<title>KENZO GAME STORE</title>
-<style>
-:root{--bg:#090b10;--panel:#121722;--panel2:#181f2d;--line:#283246;--text:#f4f6fb;--muted:#98a3b8;--purple:#8b5cf6;--blue:#4f7cff;--green:#22c55e;--red:#ef4444}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#17132b 0,#090b10 48%);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Arial,sans-serif;padding-bottom:88px}
-button,input,textarea,select{font:inherit}button{cursor:pointer}
-header{position:sticky;top:0;z-index:5;background:#090b10ed;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-.head{max-width:1050px;margin:auto;padding:12px 16px;display:flex;align-items:center;gap:12px}
-.logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,#7c3aed,#2563eb);display:grid;place-items:center;font-size:22px;box-shadow:0 8px 26px #713de955}
-.brand{flex:1}.brand strong{display:block;letter-spacing:1.5px;font-size:16px}.brand small{color:#a78bfa;font-size:10px;letter-spacing:2px;font-weight:800}
-.wrap{max-width:1050px;margin:auto;padding:0 16px}
-.hero{margin:18px 0 14px;padding:24px 18px;border:1px solid #40326c;border-radius:22px;background:linear-gradient(130deg,#1a1530,#111827 65%,#101827);position:relative;overflow:hidden}
-.hero:after{content:"亗";position:absolute;right:8px;top:-28px;font-size:150px;color:#ffffff08;font-weight:900}
-.eyebrow{color:#c4b5fd;font-size:11px;letter-spacing:2px;font-weight:800}.hero h1{font-size:clamp(27px,6vw,42px);line-height:1.08;margin:8px 0}.hero h1 span{color:#a78bfa}.hero p{color:var(--muted);font-size:14px;margin:0 0 16px;max-width:540px}
-.actions{display:flex;gap:9px;flex-wrap:wrap}.btn{border:0;border-radius:12px;padding:12px 16px;background:linear-gradient(135deg,var(--purple),var(--blue));color:white;font-weight:800;text-decoration:none;display:inline-flex;justify-content:center;align-items:center;gap:7px}.btn.secondary{background:#20283a;border:1px solid var(--line);color:var(--text)}.btn.danger{background:#4b1f2b;border:1px solid #853348}.btn:disabled{opacity:.5;cursor:not-allowed}
-.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:14px 0}.stat{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:12px;text-align:center}.stat b{display:block;font-size:20px}.stat small{color:var(--muted);font-size:11px}
-.tabs{display:flex;gap:7px;overflow:auto;padding:5px;margin:15px 0;background:#111621;border:1px solid var(--line);border-radius:15px;scrollbar-width:none}.tabs button{white-space:nowrap;border:0;background:transparent;color:var(--muted);padding:10px 13px;border-radius:10px;font-weight:750}.tabs button.active{background:#30245a;color:#e9ddff}
-.section-title{display:flex;align-items:end;justify-content:space-between;gap:10px;margin:20px 0 12px}.section-title h2{font-size:20px;margin:0}.section-title small{color:var(--muted)}
-.controls{display:flex;gap:8px;margin:12px 0}.field{width:100%;min-width:0;background:var(--panel);border:1px solid var(--line);border-radius:12px;color:var(--text);padding:12px 13px;outline:none}.field:focus{border-color:var(--purple)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:13px}.card{background:var(--panel);border:1px solid var(--line);border-radius:17px;overflow:hidden}.cover{height:145px;background:linear-gradient(135deg,#30215a,#152b4a);display:grid;place-items:center;font-size:44px;position:relative}.cover img{width:100%;height:100%;object-fit:cover;position:absolute;inset:0}.pill{position:absolute;left:10px;bottom:10px;border-radius:30px;padding:5px 10px;font-size:11px;font-weight:850;color:#fff;background:var(--green)}.pill.busy{background:var(--red)}.pill.sale{background:#7c3aed}.cardbody{padding:13px}.card h3{font-size:15px;margin:0 0 8px}.meta{display:flex;gap:5px;flex-wrap:wrap}.tag{font-size:11px;color:#b8c2d5;background:#20283a;padding:4px 8px;border-radius:7px}.price{font-size:19px;font-weight:900;color:#c4b5fd;margin:11px 0}.cardbody .btn{width:100%;padding:10px}
-.panel{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:15px;margin:12px 0}.form{display:grid;gap:11px}.form label{display:grid;gap:6px;color:#bac4d7;font-size:12px;font-weight:700}.form textarea{resize:vertical}.hint{color:var(--muted);font-size:12px;line-height:1.5}.hidden{display:none!important}
-.bottom{position:fixed;bottom:0;left:0;right:0;z-index:6;background:#0d111bee;border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom));display:flex;justify-content:center}.bottom .btn{width:min(100%,520px)}
-.modal{position:fixed;inset:0;background:#000b;z-index:10;display:none;align-items:end;justify-content:center}.modal.open{display:flex}.sheet{width:100%;max-width:560px;max-height:88vh;overflow:auto;background:#101521;border:1px solid var(--line);border-radius:22px 22px 0 0;padding:17px 16px calc(20px + env(safe-area-inset-bottom))}
-.sheettop{display:flex;justify-content:space-between;align-items:center}.close{border:1px solid var(--line);background:#20283a;color:white;border-radius:10px;padding:8px 12px}.sheet h2{margin:12px 0 7px}.sheet p{color:var(--muted);white-space:pre-wrap}.sheet .btn{width:100%;margin-top:8px}
-.notice{padding:11px 13px;border:1px solid #66502b;background:#241d12;border-radius:12px;color:#f6d79b;font-size:12px;line-height:1.5;margin:12px 0}
-.adminrow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.adminrow .field{flex:1}
-footer{text-align:center;color:#657087;font-size:11px;padding:28px 10px}
-@media(min-width:700px){.hero{padding:34px}.cover{height:165px}.bottom{display:none}body{padding-bottom:20px}}
-</style>
-</head>
-<body>
-<header><div class="head"><div class="logo">🎮</div><div class="brand"><strong>KENZO GAME STORE</strong><small>PUBG MOBILE MARKET</small></div><button class="close" id="loginBtn">Нэвтрэх</button></div></header>
-<main class="wrap">
-<section class="hero"><div class="eyebrow">亗 WELCOME TO KENZO</div><h1>GAME <span>STORE</span></h1><p>PUBG Mobile аккаунтын түрээс болон худалдааны заруудыг нэг дороос үзээрэй.</p><div class="actions"><button class="btn" onclick="go('rent')">🎮 Түрээс үзэх</button><button class="btn secondary" onclick="go('ads')">🛒 Худалдааны зар</button></div></section>
-<div class="stats"><div class="stat"><b id="accountCount">0</b><small>Түрээсийн аккаунт</small></div><div class="stat"><b id="adCount">0</b><small>Худалдааны зар</small></div><div class="stat"><b id="freeCount">0</b><small>Чөлөөтэй</small></div></div>
-<nav class="tabs" id="tabs"><button class="active" data-tab="rent">Түрээс</button><button data-tab="ads">Худалдаа</button><button data-tab="post">＋ Зар оруулах</button><button data-tab="admin">Админ</button></nav>
-<section id="view-rent"><div class="section-title"><h2>Түрээсийн аккаунтууд</h2><small>Чөлөөтэй / Түрээстэй</small></div><div class="controls"><input class="field" id="rentSearch" placeholder="Rank, level, нэрээр хайх..."></div><div class="grid" id="rentGrid"></div></section>
-<section id="view-ads" class="hidden"><div class="section-title"><h2>Худалдах зарууд</h2><small>Хэрэглэгчдийн зар</small></div><div class="controls"><input class="field" id="adSearch" placeholder="Зар хайх..."><select class="field" id="sort"><option value="new">Шинэ нь эхэнд</option><option value="low">Үнэ: багаас их</option><option value="high">Үнэ: ихээс бага</option></select></div><div class="grid" id="adGrid"></div></section>
-<section id="view-post" class="hidden"><div class="section-title"><h2>Шинэ зар оруулах</h2></div><div class="panel"><form class="form" id="adForm"><label>Зарын гарчиг<input class="field" name="name" required maxlength="65" placeholder="Жишээ: Ace Master аккаунт"></label><label>Rank / Level<input class="field" name="rank" placeholder="Ace · Level 65"></label><label>Үнэ (₮)<input class="field" name="price" type="number" min="1" required placeholder="150000"></label><label>Холбоо барих утас<input class="field" name="phone" type="tel" required placeholder="9911 2233"></label><label>Тайлбар<textarea class="field" name="desc" rows="3" maxlength="700" placeholder="Аккаунтын мэдээлэл..."></textarea></label><label>Зураг (3 хүртэл)<input class="field" name="photo" type="file" accept="image/*" multiple></label><button class="btn" type="submit">Зараа нийтлэх</button><div class="hint" id="formMsg">Демо хувилбар: зар энэ төхөөрөмжийн browser-д хадгалагдана.</div></form></div></section>
-<section id="view-admin" class="hidden"><div class="section-title"><h2>Админ удирдлага</h2><small>Эзэмшигчийн хэсэг</small></div><div class="notice">Энэ бол загварын демо. Жинхэнэ админ эрх, нууц үгийн хамгаалалт, олон хэрэглэгчийн мэдээллийн санг серверээр хийх шаардлагатай. Доорх демо PIN нь зөвхөн энэ төхөөрөмж дээрх интерфэйсийг турших зориулалттай.</div><div class="panel"><div id="adminLogin" class="form"><label>Демо админ PIN<input class="field" id="pin" type="password" inputmode="numeric" placeholder="Демо PIN: 2468"></label><button class="btn" id="unlock">Админ хэсэг нээх</button><div class="hint" id="pinMsg"></div></div><div id="adminPanel" class="hidden"><h3>Админ самбар</h3><p class="hint">Демо горимд зар устгах, түрээсийн төлөв өөрчлөх боломжтой. Энэ эрх зөвхөн таны browser-д үйлчилнэ.</p><div class="adminrow"><button class="btn secondary" id="addSample">Жишээ аккаунт нэмэх</button><button class="btn danger" id="clearAds">Бүх демо зар устгах</button></div><div id="adminItems"></div></div></div></section>
-<footer>KENZO GAME STORE · Unofficial community marketplace demo</footer>
-</main>
-<div class="bottom"><button class="btn" onclick="go('post')">＋ Зар оруулах</button></div>
-<div class="modal" id="modal"><div class="sheet" id="sheet"></div></div>
-<script>
-const seed=[
-{id:1,name:"Conqueror аккаунт",rank:"Conqueror · Lv 80",price:1500,free:true,skins:"Олон скин",symbol:"👑"},
-{id:2,name:"Ace Master аккаунт",rank:"Ace Master · Lv 65",price:1200,free:true,skins:"Машин, зэвсгийн скин",symbol:"⚡"},
-{id:3,name:"Crown аккаунт",rank:"Crown · Lv 52",price:1000,free:false,skins:"Дунд зэрэг",symbol:"🎯"}
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.6.0/firebase-app.js";
+import {
+  getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword,
+  signOut, onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-auth.js";
+import {
+  getFirestore, collection, addDoc, getDocs, query, where,
+  orderBy, doc, getDoc, updateDoc, deleteDoc, serverTimestamp
+} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-firestore.js";
+import {
+  getStorage, ref, uploadBytes, getDownloadURL
+} from "https://www.gstatic.com/firebasejs/12.6.0/firebase-storage.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyCq9mOKRpCl0W4gBmQf0WR2-iPeZxDJye0",
+  authDomain: "kenzo-game-store.firebaseapp.com",
+  projectId: "kenzo-game-store",
+  storageBucket: "kenzo-game-store.firebasestorage.app",
+  messagingSenderId: "514135793144",
+  appId: "1:514135793144:web:6b690da38f82b8d91bca0d",
+  measurementId: "G-JQWEY101ZT"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+const storage = getStorage(app);
+const $ = id => document.getElementById(id);
+
+const seed = [
+  {id:1,name:"Conqueror аккаунт",rank:"Conqueror · Lv 80",price:1500,free:true,skins:"Олон скин",symbol:"👑"},
+  {id:2,name:"Ace Master аккаунт",rank:"Ace Master · Lv 65",price:1200,free:true,skins:"Машин, зэвсгийн скин",symbol:"⚡"},
+  {id:3,name:"Crown аккаунт",rank:"Crown · Lv 52",price:1000,free:false,skins:"Дунд зэрэг",symbol:"🎯"}
 ];
-const $=id=>document.getElementById(id), money=n=>Number(n).toLocaleString("mn-MN")+"₮";
-let accounts=JSON.parse(localStorage.getItem("kenzo_accounts")||"null")||seed;
-let ads=JSON.parse(localStorage.getItem("kenzo_ads")||"[]"),admin=false;
-function persist(){localStorage.setItem("kenzo_accounts",JSON.stringify(accounts));localStorage.setItem("kenzo_ads",JSON.stringify(ads))}
-function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function go(tab){document.querySelectorAll("[data-tab]").forEach(b=>b.classList.toggle("active",b.dataset.tab===tab));["rent","ads","post","admin"].forEach(v=>$("view-"+v).classList.toggle("hidden",v!==tab));if(tab==="admin")renderAdmin();window.scrollTo({top:0,behavior:"smooth"})}
-$("tabs").addEventListener("click",e=>{let b=e.target.closest("[data-tab]");if(b)go(b.dataset.tab)});
-function card(item,type){let image=item.image?`<img src="${item.image}" alt="">`:"";return `<article class="card"><div class="cover">${image}<span>${item.symbol||"🎮"}</span><span class="pill ${type==="rent"?(item.free?"":"busy"):"sale"}">${type==="rent"?(item.free?"● Чөлөөтэй":"● Түрээстэй"):"ХУДАЛДАНА"}</span></div><div class="cardbody"><h3>${esc(item.name)}</h3><div class="meta"><span class="tag">${esc(item.rank||"PUBG аккаунт")}</span>${item.skins?`<span class="tag">${esc(item.skins)}</span>`:""}</div><div class="price">${money(item.price)} ${type==="rent"?"/ цаг":""}</div><button class="btn" data-detail="${type}:${item.id}">Дэлгэрэнгүй</button></div></article>`}
-function render(){let rq=$("rentSearch").value.toLowerCase();let list=accounts.filter(a=>(a.name+" "+a.rank+" "+a.skins).toLowerCase().includes(rq));$("rentGrid").innerHTML=list.map(a=>card(a,"rent")).join("")||'<p class="hint">Хайлтад тохирох аккаунт алга.</p>';let q=$("adSearch").value.toLowerCase(),sorted=ads.filter(a=>(a.name+" "+a.rank+" "+a.desc).toLowerCase().includes(q));let sort=$("sort").value;if(sort==="low")sorted.sort((a,b)=>a.price-b.price);if(sort==="high")sorted.sort((a,b)=>b.price-a.price);$("adGrid").innerHTML=sorted.map(a=>card(a,"ad")).join("")||'<p class="hint">Одоогоор зар алга. Та эхний зараа оруулж болно.</p>';$("accountCount").textContent=accounts.length;$("adCount").textContent=ads.length;$("freeCount").textContent=accounts.filter(a=>a.free).length;renderAdmin()}
-$("rentSearch").oninput=render;$("adSearch").oninput=render;$("sort").onchange=render;
-function open(html){$("sheet").innerHTML=`<div class="sheettop"><b>KENZO GAME STORE</b><button class="close" onclick="closeModal()">✕</button></div>${html}`;$("modal").classList.add("open")}
-function closeModal(){$("modal").classList.remove("open")}
-$("modal").onclick=e=>{if(e.target.id==="modal")closeModal()};
-document.addEventListener("click",e=>{let b=e.target.closest("[data-detail]");if(!b)return;let [type,id]=b.dataset.detail.split(":"),item=(type==="rent"?accounts:ads).find(x=>String(x.id)===id);if(!item)return;let contact=type==="ad"?item.phone:"94912007";open(`<h2>${esc(item.name)}</h2><div class="meta"><span class="tag">${esc(item.rank||"PUBG аккаунт")}</span></div><div class="price">${money(item.price)} ${type==="rent"?"/ цаг":""}</div><p>${esc(item.desc||item.skins||"Дэлгэрэнгүй мэдээлэл авах бол эзэнтэй холбогдоно уу.")}</p>${type==="rent"?`<p>${item.free?"● Одоогоор чөлөөтэй":"● Одоогоор түрээстэй"}</p>`:""}<a class="btn" href="tel:${esc(contact)}">📞 ${type==="rent"?"Түрээс асуух":"Худалдагч руу залгах"}</a><p class="hint">Төлбөр хийхээс өмнө аккаунтын мэдээлэл болон эзэмшлийн нөхцөлийг сайтар шалгаарай.</p>` )});
-$("adForm").onsubmit=async e=>{e.preventDefault();let f=new FormData(e.target),files=[...e.target.photo.files].slice(0,3),images=[];for(let file of files){if(file.size>4*1024*1024){$("formMsg").textContent="Зураг бүр 4MB-аас бага байх ёстой.";return}images.push(await new Promise(resolve=>{let r=new FileReader();r.onload=()=>resolve(r.result);r.readAsDataURL(file)}))}ads.unshift({id:Date.now(),name:f.get("name").trim(),rank:f.get("rank").trim(),price:Number(f.get("price")),phone:f.get("phone").trim(),desc:f.get("desc").trim(),image:images[0]||"",images,created:Date.now()});try{persist();e.target.reset();$("formMsg").textContent="Зар энэ төхөөрөмжид амжилттай хадгалагдлаа.";go("ads");render()}catch(err){$("formMsg").textContent="Хадгалах сан дүүрсэн байна. Зургийн хэмжээг багасгана уу."}};
-$("unlock").onclick=()=>{if($("pin").value==="2468"){admin=true;$("adminLogin").classList.add("hidden");$("adminPanel").classList.remove("hidden");renderAdmin()}else $("pinMsg").textContent="PIN буруу байна."};
-function renderAdmin(){if(!admin)return;$("adminItems").innerHTML="<h4>Түрээсийн аккаунтууд</h4>"+accounts.map(a=>`<div class="panel"><b>${esc(a.name)}</b><p class="hint">${a.free?"Чөлөөтэй":"Түрээстэй"}</p><button class="btn secondary" data-toggle="${a.id}">Төлөв солих</button></div>`).join("")}
-$("adminItems").onclick=e=>{let b=e.target.closest("[data-toggle]");if(!b)return;let a=accounts.find(x=>x.id===Number(b.dataset.toggle));if(a){a.free=!a.free;persist();render()}};
-$("addSample").onclick=()=>{accounts.push({id:Date.now(),name:"Шинэ PUBG аккаунт",rank:"Diamond · Lv 60",price:1000,free:true,skins:"Шинэ зар",symbol:"🎮"});persist();render()};
-$("clearAds").onclick=()=>{if(confirm("Бүх демо зар устгах уу?")){ads=[];persist();render()}};
-$("loginBtn").onclick=()=>go("admin");
+
+let accounts = seed;
+let ads = [];
+let cart = JSON.parse(localStorage.getItem("kenzo_cart") || "[]");
+let currentUser = null;
+let isAdmin = false;
+
+const money = n => Number(n || 0).toLocaleString("mn-MN") + "₮";
+const esc = s => String(s ?? "").replace(/[&<>"']/g,c=>({
+  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+}[c]));
+
+window.go = function(tab) {
+  document.querySelectorAll("[data-tab]").forEach(b =>
+    b.classList.toggle("active", b.dataset.tab === tab)
+  );
+  ["rent","ads","post","admin"].forEach(v =>
+    $("view-"+v).classList.toggle("hidden",v!==tab)
+  );
+  if(tab==="admin") renderAdmin();
+  window.scrollTo({top:0,behavior:"smooth"});
+};
+
+$("tabs").addEventListener("click",e=>{
+  const b=e.target.closest("[data-tab]");
+  if(b) go(b.dataset.tab);
+});
+
+function showMessage(message) {
+  $("formMsg").textContent = message;
+}
+
+function open(html) {
+  $("sheet").innerHTML =
+    `<div class="sheettop"><b>KENZO GAME STORE</b>
+    <button class="close" onclick="closeModal()">✕</button></div>${html}`;
+  $("modal").classList.add("open");
+}
+window.closeModal = () => $("modal").classList.remove("open");
+$("modal").onclick=e=>{
+  if(e.target.id==="modal") closeModal();
+};
+
+function authModal() {
+  open(`
+    <h2>Нэвтрэх / Бүртгүүлэх</h2>
+    <form id="authForm" class="form">
+      <label>Имэйл
+        <input class="field" name="email" type="email" required placeholder="name@email.com">
+      </label>
+      <label>Нууц үг
+        <input class="field" name="password" type="password" required minlength="6" placeholder="6-аас дээш тэмдэгт">
+      </label>
+      <button class="btn" type="submit">Нэвтрэх</button>
+      <button class="btn secondary" type="button" id="registerBtn">Шинээр бүртгүүлэх</button>
+      <p class="hint" id="authMsg"></p>
+    </form>
+  `);
+
+  $("authForm").onsubmit=async e=>{
+    e.preventDefault();
+    const f=new FormData(e.target);
+    try {
+      await signInWithEmailAndPassword(auth,f.get("email"),f.get("password"));
+      closeModal();
+    } catch(err) {
+      $("authMsg").textContent="Нэвтрэхэд алдаа гарлаа: "+err.message;
+    }
+  };
+
+  $("registerBtn").onclick=async()=>{
+    const f=new FormData($("authForm"));
+    try {
+      await createUserWithEmailAndPassword(auth,f.get("email"),f.get("password"));
+      closeModal();
+      alert("Бүртгэл амжилттай!");
+    } catch(err) {
+      $("authMsg").textContent="Бүртгэлд алдаа гарлаа: "+err.message;
+    }
+  };
+}
+
+$("loginBtn").onclick=()=>{
+  if(currentUser) {
+    open(`<h2>Миний бүртгэл</h2>
+      <p>${esc(currentUser.email)}</p>
+      <button class="btn danger" id="logoutBtn">Гарах</button>`);
+    $("logoutBtn").onclick=async()=>{
+      await signOut(auth);
+      closeModal();
+    };
+  } else authModal();
+};
+
+onAuthStateChanged(auth,async user=>{
+  currentUser=user;
+  $("loginBtn").textContent=user?"Миний бүртгэл":"Нэвтрэх";
+  isAdmin=false;
+
+  if(user) {
+    try {
+      const adminDoc=await getDoc(doc(db,"admins",user.uid));
+      isAdmin=adminDoc.exists() && adminDoc.data().enabled===true;
+    } catch(e) {
+      console.error(e);
+    }
+  }
+  renderAdmin();
+});
+
+async function loadAds() {
+  try {
+    const snap=await getDocs(
+      query(collection(db,"products"),where("status","==","approved"))
+    );
+    ads=snap.docs.map(d=>({id:d.id,...d.data()}));
+    render();
+  } catch(e) {
+    console.error(e);
+    $("adGrid").innerHTML='<p class="hint">Заруудыг ачаалж чадсангүй. Firebase тохиргоогоо шалгана уу.</p>';
+  }
+}
+
+function card(item,type) {
+  const image=item.image
+    ? `<img src="${esc(item.image)}" alt="Зарын зураг">` : "";
+  return `<article class="card">
+    <div class="cover">${image}<span>${item.symbol||"🎮"}</span>
+      <span class="pill ${type==="rent"?(item.free?"":"busy"):"sale"}">
+        ${type==="rent"?(item.free?"● Чөлөөтэй":"● Түрээстэй"):"ХУДАЛДАНА"}
+      </span>
+    </div>
+    <div class="cardbody">
+      <h3>${esc(item.name)}</h3>
+      <div class="meta"><span class="tag">${esc(item.rank||"PUBG аккаунт")}</span></div>
+      <div class="price">${money(item.price)} ${type==="rent"?"/ цаг":""}</div>
+      <button class="btn" data-detail="${type}:${esc(item.id)}">Дэлгэрэнгүй</button>
+    </div>
+  </article>`;
+}
+
+function render() {
+  const rq=$("rentSearch").value.toLowerCase();
+  const rent=accounts.filter(a=>
+    (a.name+" "+a.rank+" "+a.skins).toLowerCase().includes(rq)
+  );
+  $("rentGrid").innerHTML=rent.map(a=>card(a,"rent")).join("")||
+    '<p class="hint">Аккаунт олдсонгүй.</p>';
+
+  const q=$("adSearch").value.toLowerCase();
+  let list=ads.filter(a=>
+    (a.name+" "+a.rank+" "+a.desc).toLowerCase().includes(q)
+  );
+  const sort=$("sort").value;
+  if(sort==="low") list.sort((a,b)=>a.price-b.price);
+  if(sort==="high") list.sort((a,b)=>b.price-a.price);
+
+  $("adGrid").innerHTML=list.map(a=>card(a,"ad")).join("")||
+    '<p class="hint">Одоогоор нийтлэгдсэн зар алга.</p>';
+
+  $("accountCount").textContent=accounts.length;
+  $("adCount").textContent=ads.length;
+  $("freeCount").textContent=accounts.filter(a=>a.free).length;
+  renderAdmin();
+}
+
+$("rentSearch").oninput=render;
+$("adSearch").oninput=render;
+$("sort").onchange=render;
+
+document.addEventListener("click",e=>{
+  const b=e.target.closest("[data-detail]");
+  if(!b)return;
+
+  const [type,id]=b.dataset.detail.split(":");
+  const item=(type==="rent"?accounts:ads).find(x=>String(x.id)===id);
+  if(!item)return;
+
+  const contact=type==="ad"?item.phone:"94912007";
+  open(`
+    <h2>${esc(item.name)}</h2>
+    <p>${esc(item.rank||"PUBG аккаунт")}</p>
+    <div class="price">${money(item.price)} ${type==="rent"?"/ цаг":""}</div>
+    <p>${esc(item.desc||item.skins||"Дэлгэрэнгүй мэдээлэл.")}</p>
+    <a class="btn" href="tel:${esc(contact)}">📞 Холбогдох</a>
+    ${type==="ad"?`<button class="btn secondary" id="addCart">🛒 Сагсанд нэмэх</button>`:""}
+  `);
+
+  if(type==="ad") {
+    $("addCart").onclick=()=>{
+      cart.push({id:item.id,name:item.name,price:item.price});
+      localStorage.setItem("kenzo_cart",JSON.stringify(cart));
+      alert("Сагсанд нэмэгдлээ!");
+    };
+  }
+});
+
+$("adForm").onsubmit=async e=>{
+  e.preventDefault();
+  if(!currentUser) {
+    authModal();
+    return;
+  }
+
+  const button=e.target.querySelector('button[type="submit"]');
+  button.disabled=true;
+  showMessage("Зарыг хадгалж байна...");
+
+  try {
+    const f=new FormData(e.target);
+    const files=[...e.target.photo.files].slice(0,3);
+    let image="";
+
+    if(files.length) {
+      const file=files[0];
+      if(file.size>5*1024*1024) throw Error("Зураг 5MB-аас бага байх ёстой.");
+      if(!file.type.startsWith("image/")) throw Error("Зөвхөн зураг оруулна уу.");
+
+      const path=`productImages/${currentUser.uid}/${Date.now()}_${file.name}`;
+      const fileRef=ref(storage,path);
+      await uploadBytes(fileRef,file);
+      image=await getDownloadURL(fileRef);
+    }
+
+    await addDoc(collection(db,"products"),{
+      name:f.get("name").trim(),
+      rank:f.get("rank").trim(),
+      price:Number(f.get("price")),
+      phone:f.get("phone").trim(),
+      desc:f.get("desc").trim(),
+      image,
+      ownerUid:currentUser.uid,
+      status:"pending",
+      createdAt:serverTimestamp()
+    });
+
+    e.target.reset();
+    showMessage("Зар админы зөвшөөрөл хүлээж байна.");
+    alert("Зар амжилттай илгээгдлээ. Админ баталсны дараа нийтлэгдэнэ.");
+    go("ads");
+  } catch(err) {
+    showMessage("Алдаа: "+err.message);
+  } finally {
+    button.disabled=false;
+  }
+};
+
+$("unlock").onclick=()=>{
+  if(isAdmin) {
+    $("adminLogin").classList.add("hidden");
+    $("adminPanel").classList.remove("hidden");
+    renderAdmin();
+  } else {
+    $("pinMsg").textContent=currentUser
+      ?"Таны бүртгэлд админы эрх олгогдоогүй байна."
+      :"Эхлээд бүртгэлээрээ нэвтэрнэ үү.";
+    if(!currentUser) authModal();
+  }
+};
+
+async function renderAdmin() {
+  if(!$("adminItems"))return;
+
+  if(!isAdmin) {
+    $("adminLogin").classList.remove("hidden");
+    $("adminPanel").classList.add("hidden");
+    return;
+  }
+
+  $("adminLogin").classList.add("hidden");
+  $("adminPanel").classList.remove("hidden");
+
+  try {
+    const snap=await getDocs(collection(db,"products"));
+    const all=snap.docs.map(d=>({id:d.id,...d.data()}));
+    $("adminItems").innerHTML="<h4>Зарын удирдлага</h4>"+
+      all.map(a=>`
+        <div class="panel">
+          <b>${esc(a.name)}</b>
+          <p class="hint">${esc(a.status)} · ${money(a.price)}</p>
+          ${a.status!=="approved"?`<button class="btn" data-approve="${esc(a.id)}">Зөвшөөрөх</button>`:""}
+          <button class="btn danger" data-delete="${esc(a.id)}">Устгах</button>
+        </div>
+      `).join("") || "<p>Зар алга.</p>";
+  } catch(e) {
+    $("adminItems").textContent="Админ мэдээлэл ачаалж чадсангүй.";
+  }
+}
+
+$("adminItems").onclick=async e=>{
+  const approve=e.target.closest("[data-approve]");
+  const del=e.target.closest("[data-delete]");
+
+  try {
+    if(approve) {
+      await updateDoc(doc(db,"products",approve.dataset.approve),{status:"approved"});
+      await loadAds();
+      await renderAdmin();
+    }
+    if(del && confirm("Энэ зарыг устгах уу?")) {
+      await deleteDoc(doc(db,"products",del.dataset.delete));
+      await loadAds();
+      await renderAdmin();
+    }
+  } catch(err) {
+    alert("Үйлдэл амжилтгүй: "+err.message);
+  }
+};
+
+$("addSample").onclick=()=>{
+  alert("Жишээ аккаунт нэмэхийг зөвхөн жинхэнэ админ тохиргоогоор хийнэ.");
+};
+
+$("clearAds").onclick=()=>{
+  alert("Заруудыг админ самбараас нэг нэгээр нь устгана.");
+};
+
 render();
+loadAds();
 </script>
-</body>
-</html>
+
+
